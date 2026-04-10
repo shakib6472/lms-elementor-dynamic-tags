@@ -74,17 +74,38 @@ class LD_Purchase_button_Tag extends Tag_Base
                 }
 
             } else {
-                // User doesn't have access, so provide purchase/custom button URL if available
-                $purchase_url = '';
 
+                /**
+                 * Check If the course is free 
+                 * If the course is free, then provide the enrollment URL
+                 * Otherwise, provide purchase/custom button URL if available
+                 */
+
+                $purchase_url = '';
+                $price_type = '';
+
+                // Get course price type (open / free / closed / buy now / subscribe)
                 if (function_exists('learndash_get_setting')) {
-                    $purchase_url = learndash_get_setting($course_id, 'custom_button_url');
+                    $price_type = learndash_get_setting($course_id, 'course_price_type');
                 }
 
-                if (!empty($purchase_url)) {
-                    echo esc_url($purchase_url);
+                // 1️⃣ FREE or OPEN course → enrollment happens via course page
+                if ($price_type === 'open' || $price_type === 'free') {
+
+                    // For free courses, the course page itself is the entry point
+                    echo esc_url($fallback_url . '?free_enroll=' . $course_id);
                 } else {
-                    echo esc_url($fallback_url);
+
+                    // 2️⃣ PAID / CLOSED course → use custom button URL if exists
+                    if (function_exists('learndash_get_setting')) {
+                        $purchase_url = learndash_get_setting($course_id, 'custom_button_url');
+                    }
+
+                    if (!empty($purchase_url)) {
+                        echo esc_url($purchase_url);
+                    } else {
+                        echo esc_url($fallback_url);
+                    }
                 }
             }
         } else {

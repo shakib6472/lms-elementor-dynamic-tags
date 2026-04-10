@@ -24,6 +24,7 @@ final class LMS_Elementor_Dynamic_Tags {
         register_activation_hook( __FILE__, [ $this, 'activate' ] );
         register_deactivation_hook( __FILE__, [ $this, 'deactivate' ] );
         add_action( 'elementor/dynamic_tags/register', [ $this, 'init_tags' ] );
+        add_action( 'init', [ $this, 'lms_elementor_learnDash' ] );
     }
 
     public function activate() {
@@ -43,6 +44,17 @@ final class LMS_Elementor_Dynamic_Tags {
         require_once __DIR__ . '/includes/class-tag-manager.php';
         new \LMS_EDT\Tag_Manager( $dynamic_tags );
     }
+
+    /**
+     * Helper Function For LearnDash
+     */
+
+    public function lms_elementor_learnDash(){
+        if ( class_exists( 'SFWD_LMS' ) ) {
+            require_once __DIR__ . '/includes/plugin/learndash/helpers.php';
+        }
+    }
+     
 }
 
 new LMS_Elementor_Dynamic_Tags();
