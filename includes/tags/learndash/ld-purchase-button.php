@@ -30,10 +30,48 @@ class LD_Purchase_button_Tag extends Tag_Base
         return [\Elementor\Modules\DynamicTags\Module::URL_CATEGORY];
     }
 
+    public function get_fallback_purchase_url($course_id)
+    {
+        /**
+         * Check If the course is free 
+         * If the course is free, then provide the enrollment URL
+         * Otherwise, provide purchase/custom button URL if available
+         */
+        $course_url = get_permalink($course_id);
+
+
+        $purchase_url = '';
+        $price_type = '';
+
+        // Get course price type (open / free / closed / buy now / subscribe)
+        if (function_exists('learndash_get_setting')) {
+            $price_type = learndash_get_setting($course_id, 'course_price_type');
+        }
+
+        // 1️⃣ FREE or OPEN course → enrollment happens via course page
+        if ($price_type === 'open' || $price_type === 'free') {
+
+            // For free courses, the course page itself is the entry point
+            return $course_url . '?free_enroll=' . $course_id;
+        } else {
+
+            // 2️⃣ PAID / CLOSED course → use custom button URL if exists
+            if (function_exists('learndash_get_setting')) {
+                $purchase_url = learndash_get_setting($course_id, 'custom_button_url');
+            }
+
+            if (!empty($purchase_url)) {
+                return $purchase_url;
+            } else {
+                return $course_url;
+            }
+        }
+    }
+
     public function render()
     {
-        $course_id = get_the_ID(); 
-        $fallback_url = get_permalink($course_id); 
+        $course_id = get_the_ID();
+        $fallback_url = $this->get_fallback_purchase_url($course_id);
 
         // Not logged in = fallback to current course/post URL
         if (is_user_logged_in()) {
@@ -92,25 +130,24 @@ class LD_Purchase_button_Tag extends Tag_Base
                 if ($price_type === 'open' || $price_type === 'free') {
 
                     // For free courses, the course page itself is the entry point
-                    echo esc_url($fallback_url . '?free_enroll=' . $course_id);
+                    echo $fallback_url . '?free_enroll=' . $course_id;
                 } else {
 
                     // 2️⃣ PAID / CLOSED course → use custom button URL if exists
                     if (function_exists('learndash_get_setting')) {
                         $purchase_url = learndash_get_setting($course_id, 'custom_button_url');
-                    } 
+                    }
 
                     if (!empty($purchase_url)) {
-                        echo esc_url($purchase_url);
+                        echo $purchase_url;
                     } else {
-                        echo esc_url($fallback_url);
+                        echo $fallback_url;
                     }
                 }
             }
         } else {
-            echo esc_url($fallback_url);
+            echo  $fallback_url;
         }
-    }
-
+    } 
 
 }
