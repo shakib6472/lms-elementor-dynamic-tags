@@ -32,9 +32,8 @@ class LD_Purchase_button_Tag extends Tag_Base
 
     public function render()
     {
-        $course_id = get_the_ID();
-
-        $fallback_url = get_permalink($course_id);
+        $course_id = get_the_ID(); 
+        $fallback_url = get_permalink($course_id); 
 
         // Not logged in = fallback to current course/post URL
         if (is_user_logged_in()) {
@@ -99,7 +98,7 @@ class LD_Purchase_button_Tag extends Tag_Base
                     // 2️⃣ PAID / CLOSED course → use custom button URL if exists
                     if (function_exists('learndash_get_setting')) {
                         $purchase_url = learndash_get_setting($course_id, 'custom_button_url');
-                    }
+                    } 
 
                     if (!empty($purchase_url)) {
                         echo esc_url($purchase_url);
