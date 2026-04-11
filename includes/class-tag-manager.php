@@ -18,13 +18,7 @@ class Tag_Manager {
             $dynamic_tags->register_group( 'lms-learndash', [
                 'title' => __( 'LearnDash LMS', 'lms-elementor-dynamic-tags' )
             ] );
-        }
-
-        if ( function_exists( 'tutor_lms' ) ) {
-            $dynamic_tags->register_group( 'lms-tutorlms', [
-                'title' => __( 'Tutor LMS', 'lms-elementor-dynamic-tags' )
-            ] );
-        }
+        } 
     }
 
     private function include_tag_files() {
@@ -49,20 +43,7 @@ class Tag_Manager {
 
 
         }
-
-        /**
-         * Include Tutor LMS integration and tags
-         * Similar to LearnDash, we check for the Tutor LMS function to ensure it's active before including these files
-         * This way, we avoid any issues if Tutor LMS is not present on the site
-         */
-        if ( function_exists( 'tutor_lms' ) ) {
-            require_once __DIR__ . '/integrations/class-tutorlms.php';
-
-            /**
-             * Here we include the individual tag files for Tutor LMS. Each file defines a specific tag, such as course price.
-             */
-            require_once __DIR__ . '/tags/tutorlms/tutor-price.php';
-        }
+ 
     }
 
     private function register_tags( $dynamic_tags ) {
@@ -77,9 +58,6 @@ class Tag_Manager {
             $dynamic_tags->register( new \LMS_EDT\Tags\LearnDash\LD_Total_Lesson_Tag() );
 
         }
-        // Register Tutor LMS tags
-        if ( function_exists( 'tutor_lms' ) ) {
-            $dynamic_tags->register( new \LMS_EDT\Tags\TutorLMS\Tutor_Price_Tag() );
-        }
+ 
     }
 }

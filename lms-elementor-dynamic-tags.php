@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       LMS Elementor Dynamic Tags
+ * Plugin Name:       Learndash Elementor Dynamic Tags
  * Plugin URI:        https://github.com/shakib6472/lms-elementor-dynamic-tags
- * Description:       Adds dynamic metadata tags for LearnDash and TutorLMS to Elementor.
+ * Description:       Adds dynamic metadata tags for LearnDash to Elementor.
  * Version:           1.0.0
  * Requires at least: 5.2
  * Requires PHP:      7.2
@@ -10,7 +10,7 @@
  * Author URI:        https://github.com/shakib6472/
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       lms-elementor-dynamic-tags
+ * Text Domain:       learndash-elementor-dynamic-tags
  * Domain Path:       /languages
  */
 
