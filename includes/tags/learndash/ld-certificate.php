@@ -21,24 +21,23 @@ class LD_Certificate_Tag extends Tag_Base
         return __('Course Certificate', 'lms-elementor-dynamic-tags');
     }
 
-    public function get_group()
-    {
-        return 'lms-learndash';
-    }
-
     public function render()
     {
-        $course_id = get_the_ID();
-        $certificate = learndash_get_setting($course_id, 'certificate');
-         /**
-          * if have certificate then return 'Certificate',  otherwise return 'No Certificate'
-          * This way, users can easily see whether a certificate is available for the course when using
-          */
+        $course_id = $this->get_course_id();
 
+        if (!$course_id || !function_exists('learndash_get_setting')) {
+            return;
+        }
+
+        $certificate = learndash_get_setting($course_id, 'certificate');
+
+        /**
+         * Lets the design show at a glance whether the course awards a certificate.
+         */
         if ($certificate) {
-            echo __('Certificate Included', 'lms-elementor-dynamic-tags');
+            echo esc_html__('Certificate Included', 'lms-elementor-dynamic-tags');
         } else {
-            echo __('No Certificate', 'lms-elementor-dynamic-tags');
+            echo esc_html__('No Certificate', 'lms-elementor-dynamic-tags');
         }
     }
 }

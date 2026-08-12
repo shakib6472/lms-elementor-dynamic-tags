@@ -25,10 +25,22 @@ final class LMS_Elementor_Dynamic_Tags
     {
         register_activation_hook(__FILE__, [$this, 'activate']);
         register_deactivation_hook(__FILE__, [$this, 'deactivate']);
+
         /**
-         * If LearnDash & Elementor are active, initialize the plugin's dynamic tags. 
-         * Otherwise Show admin notice about missing dependencies.
+         * Dependencies must be checked on `plugins_loaded`, not here.
+         * LearnDash only defines SFWD_LMS on `plugins_loaded` (priority 0), which runs
+         * after every plugin file has been included - so checking it at include time
+         * would always fail and the tags would never be registered.
          */
+        add_action('plugins_loaded', [$this, 'boot']);
+    }
+
+    /**
+     * If LearnDash & Elementor are active, initialize the plugin's dynamic tags.
+     * Otherwise show an admin notice about the missing dependencies.
+     */
+    public function boot()
+    {
         if (!class_exists('SFWD_LMS') || !defined('ELEMENTOR_VERSION') || !defined('ELEMENTOR_PRO_VERSION')) {
             add_action('admin_notices', [$this, 'admin_notice_missing_dependencies']);
             return;

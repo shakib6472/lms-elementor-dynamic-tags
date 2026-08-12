@@ -18,22 +18,27 @@ class LD_Total_Step_Tag extends Tag_Base
 
     public function get_title()
     {
-        return __('LD Total Steps', 'learndash-elementor-dynamic-tags');
+        return __('LD Total Steps', 'lms-elementor-dynamic-tags');
     }
 
-    public function get_group()
+    public function get_categories()
     {
-        return 'lms-learndash';
+        return [
+            \Elementor\Modules\DynamicTags\Module::TEXT_CATEGORY,
+            \Elementor\Modules\DynamicTags\Module::NUMBER_CATEGORY,
+            \Elementor\Modules\DynamicTags\Module::POST_META_CATEGORY,
+        ];
     }
 
     public function render()
     {
-        $course_id = get_the_ID(); 
-        if (function_exists('learndash_get_course_steps')) { 
-            $course_steps = learndash_get_course_steps($course_id);
-           //count All
-            $total = count($course_steps); 
-            echo $total; 
+        $course_id = $this->get_course_id();
+
+        if (!$course_id) {
+            return;
         }
+
+        // No type filter = every step in the course.
+        echo (int) LearnDash::get_step_count($course_id);
     }
 }

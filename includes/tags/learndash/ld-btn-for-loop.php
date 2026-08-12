@@ -21,26 +21,18 @@ class LD_Btn_For_Loop_Tag extends Tag_Base
         return __('CTA Button Text', 'lms-elementor-dynamic-tags');
     }
 
-    public function get_group()
-    {
-        return 'lms-learndash';
-    }
-
     public function render()
     {
-        $course_id = get_the_ID();
-        if (is_user_logged_in()) {
-            $user_id = get_current_user_id();
-            if (function_exists('sfwd_lms_has_access') && sfwd_lms_has_access($course_id, $user_id)) {
-                echo 'Start Learning';
+        $course_id = $this->get_course_id();
 
-            } else {
-                echo 'Enroll Now';
-            }
+        if (!$course_id) {
+            return;
+        }
+
+        if (is_user_logged_in() && LearnDash::user_has_access($course_id, get_current_user_id())) {
+            echo esc_html__('Start Learning', 'lms-elementor-dynamic-tags');
         } else {
-            echo 'Enroll Now';
+            echo esc_html__('Enroll Now', 'lms-elementor-dynamic-tags');
         }
     }
-
-
 }
