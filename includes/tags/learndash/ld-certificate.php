@@ -1,8 +1,8 @@
 <?php
-namespace LMS_EDT\Tags\LearnDash;
+namespace Kibworks_Dynamic_Tags\Tags\LearnDash;
 
-use LMS_EDT\Base\Tag_Base;
-use LMS_EDT\Integrations\LearnDash;
+use Kibworks_Dynamic_Tags\Base\Tag_Base;
+use Kibworks_Dynamic_Tags\Integrations\LearnDash;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -13,12 +13,12 @@ class LD_Certificate_Tag extends Tag_Base
 
     public function get_name()
     {
-        return 'lms_ld_certificate';
+        return 'kbw_dt_certificate';
     }
 
     public function get_title()
     {
-        return __('Course Certificate', 'lms-elementor-dynamic-tags');
+        return __('Course Certificate', 'kibworks-dynamic-tags-for-learndash');
     }
 
     public function render()
@@ -35,9 +35,9 @@ class LD_Certificate_Tag extends Tag_Base
          * Lets the design show at a glance whether the course awards a certificate.
          */
         if ($certificate) {
-            echo esc_html__('Certificate Included', 'lms-elementor-dynamic-tags');
+            echo esc_html__('Certificate Included', 'kibworks-dynamic-tags-for-learndash');
         } else {
-            echo esc_html__('No Certificate', 'lms-elementor-dynamic-tags');
+            echo esc_html__('No Certificate', 'kibworks-dynamic-tags-for-learndash');
         }
     }
 }

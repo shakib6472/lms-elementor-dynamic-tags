@@ -1,5 +1,5 @@
 <?php
-namespace LMS_EDT;
+namespace Kibworks_Dynamic_Tags;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -18,8 +18,8 @@ class Tag_Manager
     private function register_groups($dynamic_tags)
     {
         if (class_exists('SFWD_LMS')) {
-            $dynamic_tags->register_group('lms-learndash', [
-                'title' => __('LearnDash LMS', 'lms-elementor-dynamic-tags')
+            $dynamic_tags->register_group('kibworks-learndash', [
+                'title' => __('LearnDash LMS', 'kibworks-dynamic-tags-for-learndash')
             ]);
         }
     }
@@ -96,56 +96,56 @@ class Tag_Manager
     {
         // Register LearnDash tags
         if (class_exists('SFWD_LMS')) {
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Price_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Certificate_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_First_Lesson_URL_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Btn_For_Loop_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Purchase_button_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Price_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Certificate_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_First_Lesson_URL_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Btn_For_Loop_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Purchase_button_Tag());
             /**
              * Totals
              */
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Total_Step_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Total_Lessons_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Total_Topics_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Total_Quiz_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Total_Step_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Total_Lessons_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Total_Topics_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Total_Quiz_Tag());
 
             /**
              * Generic course setting accessor
              */
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Course_Setting_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Course_Setting_Tag());
 
             /**
              * Per-user progress
              */
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Progress_Percentage_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Progress_Completed_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Progress_Total_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Course_Status_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Certificate_URL_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Progress_Percentage_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Progress_Completed_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Progress_Total_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Course_Status_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Certificate_URL_Tag());
 
             /**
              * Course Grid fields
              */
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Duration_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Ribbon_Text_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Custom_Button_Text_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Short_Description_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Duration_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Ribbon_Text_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Custom_Button_Text_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Short_Description_Tag());
 
             /**
              * Pricing
              */
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Trial_Info_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Trial_Info_Tag());
 
             /**
              * Lesson / topic / quiz level
              */
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Total_Steps_Navigable_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Step_Number_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Next_Step_URL_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Previous_Step_URL_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Parent_Course_Title_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Parent_Course_URL_Tag());
-            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Step_Completed_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Total_Steps_Navigable_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Step_Number_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Next_Step_URL_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Previous_Step_URL_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Parent_Course_Title_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Parent_Course_URL_Tag());
+            $dynamic_tags->register(new \Kibworks_Dynamic_Tags\Tags\LearnDash\LD_Step_Completed_Tag());
         }
 
     }

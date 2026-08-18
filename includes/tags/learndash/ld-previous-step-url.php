@@ -1,8 +1,8 @@
 <?php
-namespace LMS_EDT\Tags\LearnDash;
+namespace Kibworks_Dynamic_Tags\Tags\LearnDash;
 
-use LMS_EDT\Base\Tag_Base;
-use LMS_EDT\Integrations\LearnDash;
+use Kibworks_Dynamic_Tags\Base\Tag_Base;
+use Kibworks_Dynamic_Tags\Integrations\LearnDash;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -16,12 +16,12 @@ class LD_Previous_Step_URL_Tag extends Tag_Base
 
     public function get_name()
     {
-        return 'lms_ld_previous_step_url';
+        return 'kbw_dt_previous_step_url';
     }
 
     public function get_title()
     {
-        return __('Previous Step URL', 'lms-elementor-dynamic-tags');
+        return __('Previous Step URL', 'kibworks-dynamic-tags-for-learndash');
     }
 
     public function get_categories()

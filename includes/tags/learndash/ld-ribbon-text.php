@@ -1,8 +1,8 @@
 <?php
-namespace LMS_EDT\Tags\LearnDash;
+namespace Kibworks_Dynamic_Tags\Tags\LearnDash;
 
-use LMS_EDT\Base\Tag_Base;
-use LMS_EDT\Integrations\LearnDash;
+use Kibworks_Dynamic_Tags\Base\Tag_Base;
+use Kibworks_Dynamic_Tags\Integrations\LearnDash;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -16,12 +16,12 @@ class LD_Ribbon_Text_Tag extends Tag_Base
 
     public function get_name()
     {
-        return 'lms_ld_ribbon_text';
+        return 'kbw_dt_ribbon_text';
     }
 
     public function get_title()
     {
-        return __('Ribbon Text', 'lms-elementor-dynamic-tags');
+        return __('Ribbon Text', 'kibworks-dynamic-tags-for-learndash');
     }
 
     public function render()

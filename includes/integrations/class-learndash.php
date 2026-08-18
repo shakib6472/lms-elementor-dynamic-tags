@@ -1,5 +1,5 @@
 <?php
-namespace LMS_EDT\Integrations;
+namespace Kibworks_Dynamic_Tags\Integrations;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -135,11 +135,11 @@ class LearnDash
     {
         switch ($status) {
             case 'completed':
-                return __('Completed', 'lms-elementor-dynamic-tags');
+                return __('Completed', 'kibworks-dynamic-tags-for-learndash');
             case 'in_progress':
-                return __('In Progress', 'lms-elementor-dynamic-tags');
+                return __('In Progress', 'kibworks-dynamic-tags-for-learndash');
             default:
-                return __('Not Started', 'lms-elementor-dynamic-tags');
+                return __('Not Started', 'kibworks-dynamic-tags-for-learndash');
         }
     }
 
@@ -301,16 +301,16 @@ class LearnDash
 
                 if ($hours && $minutes) {
                     /* translators: 1: hours, 2: minutes. */
-                    return sprintf(__('%1$dh %2$dm', 'lms-elementor-dynamic-tags'), $hours, $minutes);
+                    return sprintf(__('%1$dh %2$dm', 'kibworks-dynamic-tags-for-learndash'), $hours, $minutes);
                 }
 
                 if ($hours) {
                     /* translators: %d: hours. */
-                    return sprintf(__('%dh', 'lms-elementor-dynamic-tags'), $hours);
+                    return sprintf(__('%dh', 'kibworks-dynamic-tags-for-learndash'), $hours);
                 }
 
                 /* translators: %d: minutes. */
-                return sprintf(__('%dm', 'lms-elementor-dynamic-tags'), $minutes);
+                return sprintf(__('%dm', 'kibworks-dynamic-tags-for-learndash'), $minutes);
         }
     }
 
@@ -332,6 +332,36 @@ class LearnDash
     }
 
     /**
+     * Render a price value as a display string.
+     *
+     * learndash_get_course_price() does not return a stable type for `price`: normally it
+     * is the string the admin typed, but once a coupon is attached to the course for the
+     * current user LearnDash replaces it with a float. Printing that raw would drop the
+     * currency symbol for the whole life of the coupon transient, so it goes through
+     * LearnDash's own formatter whenever that is available.
+     *
+     * @param mixed $price Raw price value.
+     * @return string
+     */
+    public static function format_price($price)
+    {
+        if (!is_scalar($price) || '' === $price) {
+            return '';
+        }
+
+        /**
+         * Safe for values that are already formatted: LearnDash returns non-numeric
+         * input untouched, so an admin-typed "$15" passes straight through and only a
+         * bare number picks up the currency symbol.
+         */
+        if (function_exists('learndash_get_price_formatted')) {
+            return (string) learndash_get_price_formatted($price);
+        }
+
+        return (string) $price;
+    }
+
+    /**
      * A human readable price line, e.g. "$15 / month" or "$99 every 3 months".
      */
     public static function get_price_string($course_id)
@@ -343,14 +373,14 @@ class LearnDash
         }
 
         $type  = isset($details['type']) ? (string) $details['type'] : '';
-        $price = isset($details['price']) ? (string) $details['price'] : '';
+        $price = self::format_price($details['price'] ?? '');
 
         if ('open' === $type) {
-            return __('Open', 'lms-elementor-dynamic-tags');
+            return __('Open', 'kibworks-dynamic-tags-for-learndash');
         }
 
         if ('free' === $type) {
-            return __('Free', 'lms-elementor-dynamic-tags');
+            return __('Free', 'kibworks-dynamic-tags-for-learndash');
         }
 
         /**
@@ -372,11 +402,11 @@ class LearnDash
         // "every month" reads better than "every 1 month".
         if ($interval > 1) {
             /* translators: 1: price, 2: interval count, 3: period label (months). */
-            return sprintf(__('%1$s every %2$d %3$s', 'lms-elementor-dynamic-tags'), $price, $interval, $frequency);
+            return sprintf(__('%1$s every %2$d %3$s', 'kibworks-dynamic-tags-for-learndash'), $price, $interval, $frequency);
         }
 
         /* translators: 1: price, 2: period label (month). */
-        return sprintf(__('%1$s / %2$s', 'lms-elementor-dynamic-tags'), $price, $frequency);
+        return sprintf(__('%1$s / %2$s', 'kibworks-dynamic-tags-for-learndash'), $price, $frequency);
     }
 
     /**
@@ -394,7 +424,7 @@ class LearnDash
         }
 
         $frequency   = isset($details['trial_frequency']) ? (string) $details['trial_frequency'] : '';
-        $trial_price = isset($details['trial_price']) ? trim((string) $details['trial_price']) : '';
+        $trial_price = trim(self::format_price($details['trial_price'] ?? ''));
 
         if ('' === $frequency) {
             return '';
@@ -404,11 +434,11 @@ class LearnDash
 
         if ($is_free) {
             /* translators: 1: interval count, 2: period label (days). */
-            return sprintf(__('%1$d %2$s free trial', 'lms-elementor-dynamic-tags'), $interval, $frequency);
+            return sprintf(__('%1$d %2$s free trial', 'kibworks-dynamic-tags-for-learndash'), $interval, $frequency);
         }
 
         /* translators: 1: trial price, 2: interval count, 3: period label (days). */
-        return sprintf(__('%1$s for %2$d %3$s', 'lms-elementor-dynamic-tags'), $trial_price, $interval, $frequency);
+        return sprintf(__('%1$s for %2$d %3$s', 'kibworks-dynamic-tags-for-learndash'), $trial_price, $interval, $frequency);
     }
 
     /**
@@ -446,12 +476,28 @@ class LearnDash
             return self::$ordered_steps_cache[$course_id];
         }
 
-        $meta      = get_post_meta($course_id, 'ld_course_steps', true);
-        $hierarchy = isset($meta['steps']['h']) && is_array($meta['steps']['h']) ? $meta['steps']['h'] : [];
-
         $steps = [];
-        self::flatten_steps($hierarchy, $steps);
 
+        /**
+         * LearnDash's own linear step list is the most reliable source: it rebuilds the
+         * hierarchy in memory, so it stays correct even on sites where Course Builder is
+         * switched off and the `ld_course_steps` meta has been deleted.
+         */
+        if (function_exists('learndash_course_get_linear_step_ids')) {
+            $steps = learndash_course_get_linear_step_ids((int) $course_id);
+            $steps = is_array($steps) ? array_map('intval', $steps) : [];
+        }
+
+        // Older LearnDash versions: walk the stored Course Builder hierarchy instead.
+        if (empty($steps)) {
+            $meta      = get_post_meta($course_id, 'ld_course_steps', true);
+            $hierarchy = isset($meta['steps']['h']) && is_array($meta['steps']['h']) ? $meta['steps']['h'] : [];
+
+            self::flatten_steps($hierarchy, $steps);
+        }
+
+        // Last resort. Grouped by post type rather than course order, so only used
+        // when nothing better is available.
         if (empty($steps)) {
             $steps = self::get_course_steps($course_id, ['sfwd-lessons', 'sfwd-topic', 'sfwd-quiz']);
         }
@@ -584,6 +630,15 @@ class LearnDash
     public static function get_purchase_url($course_id)
     {
         $price_type = self::get_price_type($course_id);
+
+        /**
+         * A course whose meta carries no price type at all (imported or created
+         * programmatically) must be treated the way LearnDash treats it, otherwise the
+         * price tag would say "Free" while this tag sent the visitor to a checkout URL.
+         */
+        if ('' === $price_type && defined('LEARNDASH_DEFAULT_COURSE_PRICE_TYPE')) {
+            $price_type = LEARNDASH_DEFAULT_COURSE_PRICE_TYPE;
+        }
 
         if (in_array($price_type, ['free', 'open'], true)) {
             return get_permalink($course_id);

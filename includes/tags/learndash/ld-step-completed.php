@@ -1,8 +1,8 @@
 <?php
-namespace LMS_EDT\Tags\LearnDash;
+namespace Kibworks_Dynamic_Tags\Tags\LearnDash;
 
-use LMS_EDT\Base\Tag_Base;
-use LMS_EDT\Integrations\LearnDash;
+use Kibworks_Dynamic_Tags\Base\Tag_Base;
+use Kibworks_Dynamic_Tags\Integrations\LearnDash;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -16,12 +16,12 @@ class LD_Step_Completed_Tag extends Tag_Base
 
     public function get_name()
     {
-        return 'lms_ld_step_completed';
+        return 'kbw_dt_step_completed';
     }
 
     public function get_title()
     {
-        return __('Step Completed', 'lms-elementor-dynamic-tags');
+        return __('Step Completed', 'kibworks-dynamic-tags-for-learndash');
     }
 
     protected function register_controls()
@@ -31,14 +31,14 @@ class LD_Step_Completed_Tag extends Tag_Base
         $this->add_control(
             'lms_step_output',
             [
-                'label'       => __('Output', 'lms-elementor-dynamic-tags'),
+                'label'       => __('Output', 'kibworks-dynamic-tags-for-learndash'),
                 'type'        => \Elementor\Controls_Manager::SELECT,
                 'default'     => 'label',
                 'options'     => [
-                    'label' => __('Label (Completed / Not Completed)', 'lms-elementor-dynamic-tags'),
-                    'slug'  => __('Slug (completed / not_completed)', 'lms-elementor-dynamic-tags'),
+                    'label' => __('Label (Completed / Not Completed)', 'kibworks-dynamic-tags-for-learndash'),
+                    'slug'  => __('Slug (completed / not_completed)', 'kibworks-dynamic-tags-for-learndash'),
                 ],
-                'description' => __('Use the slug when you want to drive CSS classes instead of showing text.', 'lms-elementor-dynamic-tags'),
+                'description' => __('Use the slug when you want to drive CSS classes instead of showing text.', 'kibworks-dynamic-tags-for-learndash'),
             ]
         );
     }
@@ -59,12 +59,12 @@ class LD_Step_Completed_Tag extends Tag_Base
         }
 
         if ('slug' === (string) $this->get_settings('lms_step_output')) {
-            echo $is_complete ? 'completed' : 'not_completed';
+            echo esc_html( $is_complete ? 'completed' : 'not_completed' );
             return;
         }
 
         echo $is_complete
-            ? esc_html__('Completed', 'lms-elementor-dynamic-tags')
-            : esc_html__('Not Completed', 'lms-elementor-dynamic-tags');
+            ? esc_html__('Completed', 'kibworks-dynamic-tags-for-learndash')
+            : esc_html__('Not Completed', 'kibworks-dynamic-tags-for-learndash');
     }
 }

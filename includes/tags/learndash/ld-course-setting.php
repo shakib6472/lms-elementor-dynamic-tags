@@ -1,8 +1,8 @@
 <?php
-namespace LMS_EDT\Tags\LearnDash;
+namespace Kibworks_Dynamic_Tags\Tags\LearnDash;
 
-use LMS_EDT\Base\Tag_Base;
-use LMS_EDT\Integrations\LearnDash;
+use Kibworks_Dynamic_Tags\Base\Tag_Base;
+use Kibworks_Dynamic_Tags\Integrations\LearnDash;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -21,12 +21,12 @@ class LD_Course_Setting_Tag extends Tag_Base
 
     public function get_name()
     {
-        return 'lms_ld_course_setting';
+        return 'kbw_dt_course_setting';
     }
 
     public function get_title()
     {
-        return __('LD Course Setting', 'lms-elementor-dynamic-tags');
+        return __('LD Course Setting', 'kibworks-dynamic-tags-for-learndash');
     }
 
     public function get_categories()
@@ -47,7 +47,7 @@ class LD_Course_Setting_Tag extends Tag_Base
         $this->add_control(
             'lms_setting_key',
             [
-                'label'   => __('Setting', 'lms-elementor-dynamic-tags'),
+                'label'   => __('Setting', 'kibworks-dynamic-tags-for-learndash'),
                 'type'    => \Elementor\Controls_Manager::SELECT2,
                 'options' => self::get_setting_options(),
                 'default' => '',
@@ -57,15 +57,15 @@ class LD_Course_Setting_Tag extends Tag_Base
         $this->add_control(
             'lms_setting_format',
             [
-                'label'   => __('Format', 'lms-elementor-dynamic-tags'),
+                'label'   => __('Format', 'kibworks-dynamic-tags-for-learndash'),
                 'type'    => \Elementor\Controls_Manager::SELECT,
                 'default' => 'raw',
                 'options' => [
-                    'raw'    => __('Raw value', 'lms-elementor-dynamic-tags'),
-                    'number' => __('Number', 'lms-elementor-dynamic-tags'),
-                    'yes_no' => __('Yes / No', 'lms-elementor-dynamic-tags'),
-                    'date'   => __('Date', 'lms-elementor-dynamic-tags'),
-                    'url'    => __('URL', 'lms-elementor-dynamic-tags'),
+                    'raw'    => __('Raw value', 'kibworks-dynamic-tags-for-learndash'),
+                    'number' => __('Number', 'kibworks-dynamic-tags-for-learndash'),
+                    'yes_no' => __('Yes / No', 'kibworks-dynamic-tags-for-learndash'),
+                    'date'   => __('Date', 'kibworks-dynamic-tags-for-learndash'),
+                    'url'    => __('URL', 'kibworks-dynamic-tags-for-learndash'),
                 ],
             ]
         );
@@ -92,8 +92,8 @@ class LD_Course_Setting_Tag extends Tag_Base
         // An empty value is still meaningful here - it means "No".
         if ('yes_no' === $format) {
             echo empty($value)
-                ? esc_html__('No', 'lms-elementor-dynamic-tags')
-                : esc_html__('Yes', 'lms-elementor-dynamic-tags');
+                ? esc_html__('No', 'kibworks-dynamic-tags-for-learndash')
+                : esc_html__('Yes', 'kibworks-dynamic-tags-for-learndash');
             return;
         }
 
@@ -132,7 +132,7 @@ class LD_Course_Setting_Tag extends Tag_Base
             return [];
         }
 
-        $options = ['' => __('- Select -', 'lms-elementor-dynamic-tags')];
+        $options = ['' => __('- Select -', 'kibworks-dynamic-tags-for-learndash')];
 
         foreach (LearnDash::get_setting_keys() as $key) {
             // course_price_type -> "Course Price Type"

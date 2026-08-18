@@ -1,8 +1,8 @@
 <?php
-namespace LMS_EDT\Tags\LearnDash;
+namespace Kibworks_Dynamic_Tags\Tags\LearnDash;
 
-use LMS_EDT\Base\Tag_Base;
-use LMS_EDT\Integrations\LearnDash;
+use Kibworks_Dynamic_Tags\Base\Tag_Base;
+use Kibworks_Dynamic_Tags\Integrations\LearnDash;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -16,12 +16,12 @@ class LD_Parent_Course_URL_Tag extends Tag_Base
 
     public function get_name()
     {
-        return 'lms_ld_parent_course_url';
+        return 'kbw_dt_parent_course_url';
     }
 
     public function get_title()
     {
-        return __('Parent Course URL', 'lms-elementor-dynamic-tags');
+        return __('Parent Course URL', 'kibworks-dynamic-tags-for-learndash');
     }
 
     public function get_categories()

@@ -1,8 +1,8 @@
 <?php
-namespace LMS_EDT\Tags\LearnDash;
+namespace Kibworks_Dynamic_Tags\Tags\LearnDash;
 
-use LMS_EDT\Base\Tag_Base;
-use LMS_EDT\Integrations\LearnDash;
+use Kibworks_Dynamic_Tags\Base\Tag_Base;
+use Kibworks_Dynamic_Tags\Integrations\LearnDash;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -13,12 +13,12 @@ class LD_Total_Step_Tag extends Tag_Base
 
     public function get_name()
     {
-        return 'lms_ld_total_step';
+        return 'kbw_dt_total_step';
     }
 
     public function get_title()
     {
-        return __('LD Total Steps', 'lms-elementor-dynamic-tags');
+        return __('LD Total Steps', 'kibworks-dynamic-tags-for-learndash');
     }
 
     public function get_categories()

@@ -1,8 +1,8 @@
 <?php
-namespace LMS_EDT\Tags\LearnDash;
+namespace Kibworks_Dynamic_Tags\Tags\LearnDash;
 
-use LMS_EDT\Base\Tag_Base;
-use LMS_EDT\Integrations\LearnDash;
+use Kibworks_Dynamic_Tags\Base\Tag_Base;
+use Kibworks_Dynamic_Tags\Integrations\LearnDash;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -16,12 +16,12 @@ class LD_Duration_Tag extends Tag_Base
 
     public function get_name()
     {
-        return 'lms_ld_duration';
+        return 'kbw_dt_duration';
     }
 
     public function get_title()
     {
-        return __('Course Duration', 'lms-elementor-dynamic-tags');
+        return __('Course Duration', 'kibworks-dynamic-tags-for-learndash');
     }
 
     public function get_categories()
@@ -40,14 +40,14 @@ class LD_Duration_Tag extends Tag_Base
         $this->add_control(
             'lms_duration_format',
             [
-                'label'   => __('Format', 'lms-elementor-dynamic-tags'),
+                'label'   => __('Format', 'kibworks-dynamic-tags-for-learndash'),
                 'type'    => \Elementor\Controls_Manager::SELECT,
                 'default' => 'hm',
                 'options' => [
-                    'hm'      => __('Hours + minutes (2h 30m)', 'lms-elementor-dynamic-tags'),
-                    'hours'   => __('Whole hours (2)', 'lms-elementor-dynamic-tags'),
-                    'minutes' => __('Total minutes (150)', 'lms-elementor-dynamic-tags'),
-                    'seconds' => __('Raw seconds', 'lms-elementor-dynamic-tags'),
+                    'hm'      => __('Hours + minutes (2h 30m)', 'kibworks-dynamic-tags-for-learndash'),
+                    'hours'   => __('Whole hours (2)', 'kibworks-dynamic-tags-for-learndash'),
+                    'minutes' => __('Total minutes (150)', 'kibworks-dynamic-tags-for-learndash'),
+                    'seconds' => __('Raw seconds', 'kibworks-dynamic-tags-for-learndash'),
                 ],
             ]
         );

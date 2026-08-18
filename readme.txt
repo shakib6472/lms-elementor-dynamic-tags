@@ -1,7 +1,7 @@
-=== Dynamic Tags for LearnDash and Elementor ===
+=== Kibworks Dynamic Tags for LearnDash ===
 Contributors: shakib6472
 Tags: learndash, elementor, dynamic tags, lms, course
-Requires at least: 5.2
+Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.2
 Stable tag: 1.1.0
@@ -55,6 +55,10 @@ Every tag works in three places:
 
 The **LD Course Setting** tag exposes every field LearnDash stores in the course settings, with a format option for raw text, numbers, yes/no, dates and URLs. Use it for seats limit, course points, prerequisites, start and end dates, access expiry and anything else your setup stores.
 
+= Not affiliated with LearnDash or Elementor =
+
+This is an independent add-on. LearnDash is a trademark of Liquid Web, LLC and Elementor is a trademark of Elementor Ltd. This plugin is not affiliated with, endorsed by, or sponsored by either of them.
+
 == Installation ==
 
 1. Make sure LearnDash, Elementor and Elementor Pro are installed and active. Dynamic tags are an Elementor Pro feature.
@@ -79,12 +83,6 @@ LearnDash counts lessons and topics as steps but not quizzes, and "LD Total Step
 = Does it work inside a Loop Grid? =
 
 Yes. Leave the **Course** dropdown empty and each card reads its own course.
-
-== Screenshots ==
-
-1. The LearnDash LMS group in Elementor's dynamic tag picker.
-2. The Course and Setting controls on the LD Course Setting tag.
-3. Course Progress % driving an Elementor Progress Bar widget.
 
 == Changelog ==
 

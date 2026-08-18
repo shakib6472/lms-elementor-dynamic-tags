@@ -1,17 +1,17 @@
 <?php
 /**
- * Plugin Name:       Dynamic Tags for LearnDash and Elementor
- * Plugin URI:        https://github.com/shakib6472/lms-elementor-dynamic-tags
+ * Plugin Name:       Kibworks Dynamic Tags for LearnDash
+ * Plugin URI:        https://github.com/shakib6472/kibworks-dynamic-tags-for-learndash
  * Description:       Adds LearnDash course, progress and step data to Elementor as dynamic tags.
- * Version:           1.1.0
- * Requires at least: 5.2
+ * Version:           1.0.0
+ * Requires at least: 6.0
  * Requires PHP:      7.2
  * Requires Plugins:  elementor
  * Author:            Shakib Shown
  * Author URI:        https://github.com/shakib6472/
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       lms-elementor-dynamic-tags
+ * Text Domain:       kibworks-dynamic-tags-for-learndash
  * Domain Path:       /languages
  */
 
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly.
 }
 
-final class LMS_Elementor_Dynamic_Tags
+final class Kibworks_Dynamic_Tags_Plugin
 {
 
     public function __construct()
@@ -71,8 +71,8 @@ final class LMS_Elementor_Dynamic_Tags
                 '<div class="notice notice-error"><p>%s</p></div>',
                 sprintf(
                     /* translators: 1: plugin name of this plugin, 2: link to the required plugin. */
-                    esc_html__('%1$s requires %2$s to be installed and active.', 'lms-elementor-dynamic-tags'),
-                    '<strong>' . esc_html__('Dynamic Tags for LearnDash and Elementor', 'lms-elementor-dynamic-tags') . '</strong>',
+                    esc_html__('%1$s requires %2$s to be installed and active.', 'kibworks-dynamic-tags-for-learndash'),
+                    '<strong>' . esc_html__('Kibworks Dynamic Tags for LearnDash', 'kibworks-dynamic-tags-for-learndash') . '</strong>',
                     '<a href="' . esc_url($url) . '" target="_blank" rel="noopener noreferrer">' . esc_html($name) . '</a>'
                 )
             );
@@ -83,8 +83,8 @@ final class LMS_Elementor_Dynamic_Tags
     {
         require_once __DIR__ . '/includes/base/class-tag-base.php';
         require_once __DIR__ . '/includes/class-tag-manager.php';
-        new \LMS_EDT\Tag_Manager($dynamic_tags);
+        new \Kibworks_Dynamic_Tags\Tag_Manager($dynamic_tags);
     }
 }
 
-new LMS_Elementor_Dynamic_Tags();
+new Kibworks_Dynamic_Tags_Plugin();

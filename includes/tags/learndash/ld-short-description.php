@@ -1,8 +1,8 @@
 <?php
-namespace LMS_EDT\Tags\LearnDash;
+namespace Kibworks_Dynamic_Tags\Tags\LearnDash;
 
-use LMS_EDT\Base\Tag_Base;
-use LMS_EDT\Integrations\LearnDash;
+use Kibworks_Dynamic_Tags\Base\Tag_Base;
+use Kibworks_Dynamic_Tags\Integrations\LearnDash;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -20,12 +20,12 @@ class LD_Short_Description_Tag extends Tag_Base
 
     public function get_name()
     {
-        return 'lms_ld_short_description';
+        return 'kbw_dt_short_description';
     }
 
     public function get_title()
     {
-        return __('Short Description', 'lms-elementor-dynamic-tags');
+        return __('Short Description', 'kibworks-dynamic-tags-for-learndash');
     }
 
     protected function register_controls()
@@ -35,13 +35,13 @@ class LD_Short_Description_Tag extends Tag_Base
         $this->add_control(
             'lms_description_source',
             [
-                'label'   => __('Source', 'lms-elementor-dynamic-tags'),
+                'label'   => __('Source', 'kibworks-dynamic-tags-for-learndash'),
                 'type'    => \Elementor\Controls_Manager::SELECT,
                 'default' => 'auto',
                 'options' => [
-                    'auto'     => __('Auto (Course Grid, then Course Settings)', 'lms-elementor-dynamic-tags'),
-                    'grid'     => __('Course Grid only', 'lms-elementor-dynamic-tags'),
-                    'settings' => __('Course Settings only', 'lms-elementor-dynamic-tags'),
+                    'auto'     => __('Auto (Course Grid, then Course Settings)', 'kibworks-dynamic-tags-for-learndash'),
+                    'grid'     => __('Course Grid only', 'kibworks-dynamic-tags-for-learndash'),
+                    'settings' => __('Course Settings only', 'kibworks-dynamic-tags-for-learndash'),
                 ],
             ]
         );

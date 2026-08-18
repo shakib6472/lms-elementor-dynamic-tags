@@ -1,7 +1,7 @@
 <?php
-namespace LMS_EDT\Base;
+namespace Kibworks_Dynamic_Tags\Base;
 
-use LMS_EDT\Integrations\LearnDash;
+use Kibworks_Dynamic_Tags\Integrations\LearnDash;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -26,7 +26,7 @@ abstract class Tag_Base extends \Elementor\Core\DynamicTags\Tag {
      * All tags in this plugin live in the same panel group.
      */
     public function get_group() {
-        return 'lms-learndash';
+        return 'kibworks-learndash';
     }
 
     /**
@@ -48,11 +48,11 @@ abstract class Tag_Base extends \Elementor\Core\DynamicTags\Tag {
         $this->add_control(
             'lms_course_id',
             [
-                'label'       => __( 'Course', 'lms-elementor-dynamic-tags' ),
+                'label'       => __( 'Course', 'kibworks-dynamic-tags-for-learndash' ),
                 'type'        => \Elementor\Controls_Manager::SELECT2,
                 'options'     => self::get_course_options(),
                 'default'     => '',
-                'description' => __( 'Leave empty to detect the course from the current page (loop item, course, lesson, topic or quiz).', 'lms-elementor-dynamic-tags' ),
+                'description' => __( 'Leave empty to detect the course from the current page (loop item, course, lesson, topic or quiz).', 'kibworks-dynamic-tags-for-learndash' ),
             ]
         );
     }
@@ -108,7 +108,7 @@ abstract class Tag_Base extends \Elementor\Core\DynamicTags\Tag {
             return $options;
         }
 
-        $options = [ '' => __( 'Current course (auto)', 'lms-elementor-dynamic-tags' ) ];
+        $options = [ '' => __( 'Current course (auto)', 'kibworks-dynamic-tags-for-learndash' ) ];
 
         $courses = get_posts(
             [

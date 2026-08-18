@@ -1,8 +1,8 @@
 <?php
-namespace LMS_EDT\Tags\LearnDash;
+namespace Kibworks_Dynamic_Tags\Tags\LearnDash;
 
-use LMS_EDT\Base\Tag_Base;
-use LMS_EDT\Integrations\LearnDash;
+use Kibworks_Dynamic_Tags\Base\Tag_Base;
+use Kibworks_Dynamic_Tags\Integrations\LearnDash;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -19,12 +19,12 @@ class LD_Step_Number_Tag extends Tag_Base
 
     public function get_name()
     {
-        return 'lms_ld_step_number';
+        return 'kbw_dt_step_number';
     }
 
     public function get_title()
     {
-        return __('Step Number', 'lms-elementor-dynamic-tags');
+        return __('Step Number', 'kibworks-dynamic-tags-for-learndash');
     }
 
     public function get_categories()
