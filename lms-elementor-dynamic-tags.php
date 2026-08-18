@@ -1,16 +1,17 @@
 <?php
 /**
- * Plugin Name:       Learndash Elementor Dynamic Tags
+ * Plugin Name:       Dynamic Tags for LearnDash and Elementor
  * Plugin URI:        https://github.com/shakib6472/lms-elementor-dynamic-tags
- * Description:       Adds dynamic metadata tags for LearnDash to Elementor.
- * Version:           1.0.0
+ * Description:       Adds LearnDash course, progress and step data to Elementor as dynamic tags.
+ * Version:           1.1.0
  * Requires at least: 5.2
- * Requires PHP:      7.2 
+ * Requires PHP:      7.2
+ * Requires Plugins:  elementor
  * Author:            Shakib Shown
  * Author URI:        https://github.com/shakib6472/
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       learndash-elementor-dynamic-tags
+ * Text Domain:       lms-elementor-dynamic-tags
  * Domain Path:       /languages
  */
 
@@ -23,9 +24,6 @@ final class LMS_Elementor_Dynamic_Tags
 
     public function __construct()
     {
-        register_activation_hook(__FILE__, [$this, 'activate']);
-        register_deactivation_hook(__FILE__, [$this, 'deactivate']);
-
         /**
          * Dependencies must be checked on `plugins_loaded`, not here.
          * LearnDash only defines SFWD_LMS on `plugins_loaded` (priority 0), which runs
@@ -46,31 +44,38 @@ final class LMS_Elementor_Dynamic_Tags
             return;
         }
         add_action('elementor/dynamic_tags/register', [$this, 'init_tags']);
-        add_action('init', [$this, 'lms_elementor_learnDash']);
-    }
-
-    public function activate()
-    {
-
-        flush_rewrite_rules();
-
-    }
-
-    public function deactivate()
-    {
-        flush_rewrite_rules();
     }
 
     public function admin_notice_missing_dependencies()
     {
+        if (!current_user_can('activate_plugins')) {
+            return;
+        }
+
+        $missing = [];
+
         if (!class_exists('SFWD_LMS')) {
-            echo '<div class="notice notice-error"><p><strong>LMS Elementor Dynamic Tags</strong> requires <a href="https://www.learndash.com/" target="_blank">LearnDash</a> to be installed and active.</p></div>';
+            $missing['LearnDash'] = 'https://www.learndash.com/';
         }
+
         if (!defined('ELEMENTOR_VERSION')) {
-            echo '<div class="notice notice-error"><p><strong>LMS Elementor Dynamic Tags</strong> requires <a href="https://wordpress.org/plugins/elementor/" target="_blank">Elementor</a> to be installed and active.</p></div>';
+            $missing['Elementor'] = 'https://wordpress.org/plugins/elementor/';
         }
+
         if (!defined('ELEMENTOR_PRO_VERSION')) {
-            echo '<div class="notice notice-error"><p><strong>LMS Elementor Dynamic Tags</strong> requires <a href="https://elementor.com/pro/" target="_blank">Elementor Pro</a> to be installed and active.</p></div>';
+            $missing['Elementor Pro'] = 'https://elementor.com/pro/';
+        }
+
+        foreach ($missing as $name => $url) {
+            printf(
+                '<div class="notice notice-error"><p>%s</p></div>',
+                sprintf(
+                    /* translators: 1: plugin name of this plugin, 2: link to the required plugin. */
+                    esc_html__('%1$s requires %2$s to be installed and active.', 'lms-elementor-dynamic-tags'),
+                    '<strong>' . esc_html__('Dynamic Tags for LearnDash and Elementor', 'lms-elementor-dynamic-tags') . '</strong>',
+                    '<a href="' . esc_url($url) . '" target="_blank" rel="noopener noreferrer">' . esc_html($name) . '</a>'
+                )
+            );
         }
     }
 
@@ -80,18 +85,6 @@ final class LMS_Elementor_Dynamic_Tags
         require_once __DIR__ . '/includes/class-tag-manager.php';
         new \LMS_EDT\Tag_Manager($dynamic_tags);
     }
-
-    /**
-     * Helper Function For LearnDash
-     */
-
-    public function lms_elementor_learnDash()
-    {
-        if (class_exists('SFWD_LMS')) {
-            require_once __DIR__ . '/includes/plugin/learndash/helpers.php';
-        }
-    }
-
 }
 
 new LMS_Elementor_Dynamic_Tags();

@@ -38,7 +38,7 @@ class LD_Total_Step_Tag extends Tag_Base
             return;
         }
 
-        // No type filter = every step in the course.
+        // LearnDash's default step set: lessons + topics, quizzes excluded.
         echo (int) LearnDash::get_step_count($course_id);
     }
 }

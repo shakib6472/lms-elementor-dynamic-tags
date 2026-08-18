@@ -51,7 +51,43 @@ class Tag_Manager
             require_once __DIR__ . '/tags/learndash/ld-total-topics.php';
             require_once __DIR__ . '/tags/learndash/ld-total-quiz.php';
 
+            /**
+             * Generic accessor for everything stored in the `_sfwd-courses` meta blob.
+             */
+            require_once __DIR__ . '/tags/learndash/ld-course-setting.php';
 
+            /**
+             * Per-user progress
+             */
+            require_once __DIR__ . '/tags/learndash/ld-progress-percentage.php';
+            require_once __DIR__ . '/tags/learndash/ld-progress-completed.php';
+            require_once __DIR__ . '/tags/learndash/ld-progress-total.php';
+            require_once __DIR__ . '/tags/learndash/ld-course-status.php';
+            require_once __DIR__ . '/tags/learndash/ld-certificate-url.php';
+
+            /**
+             * Course Grid fields
+             */
+            require_once __DIR__ . '/tags/learndash/ld-duration.php';
+            require_once __DIR__ . '/tags/learndash/ld-ribbon-text.php';
+            require_once __DIR__ . '/tags/learndash/ld-custom-button-text.php';
+            require_once __DIR__ . '/tags/learndash/ld-short-description.php';
+
+            /**
+             * Pricing
+             */
+            require_once __DIR__ . '/tags/learndash/ld-trial-info.php';
+
+            /**
+             * Lesson / topic / quiz level
+             */
+            require_once __DIR__ . '/tags/learndash/ld-total-steps-navigable.php';
+            require_once __DIR__ . '/tags/learndash/ld-step-number.php';
+            require_once __DIR__ . '/tags/learndash/ld-next-step-url.php';
+            require_once __DIR__ . '/tags/learndash/ld-previous-step-url.php';
+            require_once __DIR__ . '/tags/learndash/ld-parent-course-title.php';
+            require_once __DIR__ . '/tags/learndash/ld-parent-course-url.php';
+            require_once __DIR__ . '/tags/learndash/ld-step-completed.php';
         }
 
     }
@@ -73,6 +109,43 @@ class Tag_Manager
             $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Total_Topics_Tag());
             $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Total_Quiz_Tag());
 
+            /**
+             * Generic course setting accessor
+             */
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Course_Setting_Tag());
+
+            /**
+             * Per-user progress
+             */
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Progress_Percentage_Tag());
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Progress_Completed_Tag());
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Progress_Total_Tag());
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Course_Status_Tag());
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Certificate_URL_Tag());
+
+            /**
+             * Course Grid fields
+             */
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Duration_Tag());
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Ribbon_Text_Tag());
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Custom_Button_Text_Tag());
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Short_Description_Tag());
+
+            /**
+             * Pricing
+             */
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Trial_Info_Tag());
+
+            /**
+             * Lesson / topic / quiz level
+             */
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Total_Steps_Navigable_Tag());
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Step_Number_Tag());
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Next_Step_URL_Tag());
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Previous_Step_URL_Tag());
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Parent_Course_Title_Tag());
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Parent_Course_URL_Tag());
+            $dynamic_tags->register(new \LMS_EDT\Tags\LearnDash\LD_Step_Completed_Tag());
         }
 
     }

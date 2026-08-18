@@ -1,0 +1,323 @@
+# Copyright (C) 2026 Shakib Shown
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: LMS Elementor Dynamic Tags 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/shakib6472/lms-elementor-dynamic-tags/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: lms-elementor-dynamic-tags\n"
+
+#. translators: 1: interval count, 2: period label (days).
+#: includes/integrations/class-learndash.php:407
+msgid "%1$d %2$s free trial"
+msgstr ""
+
+#. translators: 1: hours, 2: minutes.
+#: includes/integrations/class-learndash.php:304
+msgid "%1$dh %2$dm"
+msgstr ""
+
+#. translators: 1: price, 2: period label (month).
+#: includes/integrations/class-learndash.php:379
+msgid "%1$s / %2$s"
+msgstr ""
+
+#. translators: 1: price, 2: interval count, 3: period label (months).
+#: includes/integrations/class-learndash.php:375
+msgid "%1$s every %2$d %3$s"
+msgstr ""
+
+#. translators: 1: trial price, 2: interval count, 3: period label (days).
+#: includes/integrations/class-learndash.php:411
+msgid "%1$s for %2$d %3$s"
+msgstr ""
+
+#. translators: 1: plugin name of this plugin, 2: link to the required plugin.
+#: lms-elementor-dynamic-tags.php:74
+msgid "%1$s requires %2$s to be installed and active."
+msgstr ""
+
+#. translators: %d: hours.
+#: includes/integrations/class-learndash.php:309
+msgid "%dh"
+msgstr ""
+
+#. translators: %d: minutes.
+#: includes/integrations/class-learndash.php:313
+msgid "%dm"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-setting.php:135
+msgid "- Select -"
+msgstr ""
+
+#: includes/tags/learndash/ld-short-description.php:42
+msgid "Auto (Course Grid, then Course Settings)"
+msgstr ""
+
+#: includes/tags/learndash/ld-btn-for-loop.php:21
+msgid "CTA Button Text"
+msgstr ""
+
+#: includes/tags/learndash/ld-certificate-url.php:28
+msgid "Certificate Download URL"
+msgstr ""
+
+#: includes/tags/learndash/ld-certificate.php:38
+msgid "Certificate Included"
+msgstr ""
+
+#: includes/integrations/class-learndash.php:138
+#: includes/tags/learndash/ld-step-completed.php:67
+msgid "Completed"
+msgstr ""
+
+#: includes/tags/learndash/ld-progress-completed.php:21
+msgid "Completed Steps"
+msgstr ""
+
+#: includes/base/class-tag-base.php:51
+msgid "Course"
+msgstr ""
+
+#: includes/tags/learndash/ld-certificate.php:21
+msgid "Course Certificate"
+msgstr ""
+
+#: includes/tags/learndash/ld-duration.php:24
+msgid "Course Duration"
+msgstr ""
+
+#: includes/tags/learndash/ld-short-description.php:43
+msgid "Course Grid only"
+msgstr ""
+
+#: includes/tags/learndash/ld-progress-percentage.php:21
+msgid "Course Progress %"
+msgstr ""
+
+#: includes/tags/learndash/ld-short-description.php:44
+msgid "Course Settings only"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-status.php:21
+msgid "Course Status"
+msgstr ""
+
+#: includes/base/class-tag-base.php:111
+msgid "Current course (auto)"
+msgstr ""
+
+#: includes/tags/learndash/ld-custom-button-text.php:25
+msgid "Custom Button Text"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-setting.php:67
+msgid "Date"
+msgstr ""
+
+#: lms-elementor-dynamic-tags.php:75
+msgid "Dynamic Tags for LearnDash and Elementor"
+msgstr ""
+
+#: includes/tags/learndash/ld-btn-for-loop.php:35
+#: includes/tags/learndash/ld-custom-button-text.php:48
+msgid "Enroll Now"
+msgstr ""
+
+#: includes/tags/learndash/ld-first-lesson-url.php:21
+msgid "First Lesson URL"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-setting.php:60
+#: includes/tags/learndash/ld-duration.php:43
+msgid "Format"
+msgstr ""
+
+#: includes/integrations/class-learndash.php:353
+msgid "Free"
+msgstr ""
+
+#: includes/tags/learndash/ld-duration.php:47
+msgid "Hours + minutes (2h 30m)"
+msgstr ""
+
+#: includes/integrations/class-learndash.php:140
+msgid "In Progress"
+msgstr ""
+
+#: includes/tags/learndash/ld-price.php:24
+msgid "LD Course Price"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-setting.php:29
+msgid "LD Course Setting"
+msgstr ""
+
+#: includes/tags/learndash/ld-total-lessons.php:21
+msgid "LD Total Lessons"
+msgstr ""
+
+#: includes/tags/learndash/ld-total-quiz.php:21
+msgid "LD Total Quiz"
+msgstr ""
+
+#: includes/tags/learndash/ld-total-steps.php:21
+msgid "LD Total Steps"
+msgstr ""
+
+#: includes/tags/learndash/ld-total-topics.php:21
+msgid "LD Total Topics"
+msgstr ""
+
+#: includes/tags/learndash/ld-step-completed.php:38
+msgid "Label (Completed / Not Completed)"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-status.php:35
+msgid "Label (Not Started / In Progress / Completed)"
+msgstr ""
+
+#: includes/class-tag-manager.php:22
+msgid "LearnDash LMS"
+msgstr ""
+
+#: includes/base/class-tag-base.php:55
+msgid "Leave empty to detect the course from the current page (loop item, course, lesson, topic or quiz)."
+msgstr ""
+
+#: includes/tags/learndash/ld-next-step-url.php:24
+msgid "Next Step URL"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-setting.php:95
+msgid "No"
+msgstr ""
+
+#: includes/tags/learndash/ld-certificate.php:40
+msgid "No Certificate"
+msgstr ""
+
+#: includes/tags/learndash/ld-step-completed.php:68
+msgid "Not Completed"
+msgstr ""
+
+#: includes/integrations/class-learndash.php:142
+msgid "Not Started"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-setting.php:65
+msgid "Number"
+msgstr ""
+
+#: includes/integrations/class-learndash.php:349
+msgid "Open"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-status.php:31
+#: includes/tags/learndash/ld-step-completed.php:34
+msgid "Output"
+msgstr ""
+
+#: includes/tags/learndash/ld-parent-course-title.php:24
+msgid "Parent Course Title"
+msgstr ""
+
+#: includes/tags/learndash/ld-parent-course-url.php:24
+msgid "Parent Course URL"
+msgstr ""
+
+#: includes/tags/learndash/ld-previous-step-url.php:24
+msgid "Previous Step URL"
+msgstr ""
+
+#: includes/tags/learndash/ld-purchase-button.php:21
+msgid "Purchase Button URL"
+msgstr ""
+
+#: includes/tags/learndash/ld-duration.php:50
+msgid "Raw seconds"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-setting.php:64
+msgid "Raw value"
+msgstr ""
+
+#: includes/tags/learndash/ld-ribbon-text.php:24
+msgid "Ribbon Text"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-setting.php:50
+msgid "Setting"
+msgstr ""
+
+#: includes/tags/learndash/ld-short-description.php:28
+msgid "Short Description"
+msgstr ""
+
+#: includes/tags/learndash/ld-step-completed.php:39
+msgid "Slug (completed / not_completed)"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-status.php:36
+msgid "Slug (not_started / in_progress / completed)"
+msgstr ""
+
+#: includes/tags/learndash/ld-short-description.php:38
+msgid "Source"
+msgstr ""
+
+#: includes/tags/learndash/ld-btn-for-loop.php:33
+#: includes/tags/learndash/ld-custom-button-text.php:44
+msgid "Start Learning"
+msgstr ""
+
+#: includes/tags/learndash/ld-step-completed.php:24
+msgid "Step Completed"
+msgstr ""
+
+#: includes/tags/learndash/ld-step-number.php:27
+msgid "Step Number"
+msgstr ""
+
+#: includes/tags/learndash/ld-total-steps-navigable.php:28
+msgid "Total Steps (Navigable)"
+msgstr ""
+
+#: includes/tags/learndash/ld-progress-total.php:27
+msgid "Total Steps (Progress)"
+msgstr ""
+
+#: includes/tags/learndash/ld-duration.php:49
+msgid "Total minutes (150)"
+msgstr ""
+
+#: includes/tags/learndash/ld-trial-info.php:26
+msgid "Trial Info"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-setting.php:68
+msgid "URL"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-status.php:38
+#: includes/tags/learndash/ld-step-completed.php:41
+msgid "Use the slug when you want to drive CSS classes instead of showing text."
+msgstr ""
+
+#: includes/tags/learndash/ld-duration.php:48
+msgid "Whole hours (2)"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-setting.php:96
+msgid "Yes"
+msgstr ""
+
+#: includes/tags/learndash/ld-course-setting.php:66
+msgid "Yes / No"
+msgstr ""

@@ -10,6 +10,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 abstract class Tag_Base extends \Elementor\Core\DynamicTags\Tag {
 
     /**
+     * Elementor's Controls_Stack skips init() entirely when it is constructed
+     * with an empty $data array, which leaves data['settings'] as null and makes
+     * any later get_settings() call fatal. Elementor itself always passes both
+     * keys when rendering a tag, but the instances we create while registering
+     * take no arguments - so normalise the data here.
+     */
+    public function __construct( array $data = [] ) {
+        $data = array_merge( [ 'id' => 0, 'settings' => [] ], $data );
+
+        parent::__construct( $data );
+    }
+
+    /**
      * All tags in this plugin live in the same panel group.
      */
     public function get_group() {
@@ -60,6 +73,24 @@ abstract class Tag_Base extends \Elementor\Core\DynamicTags\Tag {
         }
 
         return LearnDash::resolve_course_id();
+    }
+
+    /**
+     * The current post when it is a course step (lesson, topic or quiz), else 0.
+     *
+     * Step tags are inherently contextual - they describe "where am I in the
+     * course", so unlike get_course_id() there is no manual override for them.
+     */
+    protected function get_step_id() {
+        $post_id = (int) get_the_ID();
+
+        if ( ! $post_id ) {
+            return 0;
+        }
+
+        $step_types = [ 'sfwd-lessons', 'sfwd-topic', 'sfwd-quiz' ];
+
+        return in_array( get_post_type( $post_id ), $step_types, true ) ? $post_id : 0;
     }
 
     /**

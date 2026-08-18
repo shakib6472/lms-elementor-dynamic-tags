@@ -8,6 +8,12 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+/**
+ * Course price, including subscription terms when the course has them.
+ *
+ * Goes through learndash_get_course_price(), so per-user coupon prices and
+ * localised billing labels come from LearnDash rather than being guessed.
+ */
 class LD_Price_Tag extends Tag_Base {
 
     public function get_name() {
@@ -25,6 +31,6 @@ class LD_Price_Tag extends Tag_Base {
             return;
         }
 
-        echo wp_kses_post( LearnDash::get_price( $course_id ) );
+        echo esc_html( LearnDash::get_price_string( $course_id ) );
     }
 }
